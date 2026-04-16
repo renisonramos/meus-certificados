@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizar Certificado | Renison Ramos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: sans-serif; background: #0f172a; color: white; text-align: center; padding: 20px; }
+        .container { max-width: 900px; margin: auto; background: #1e293b; padding: 30px; border-radius: 15px; }
+        img { max-width: 100%; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-bottom: 20px; border: 1px solid #334155; }
+        .info { text-align: left; background: #334155; padding: 20px; border-radius: 10px; margin-top: 20px; }
+        .info h2 { margin-top: 0; color: #00d2ff; }
+        .btn-voltar { display: inline-block; margin-bottom: 20px; color: #94a3b8; text-decoration: none; transition: 0.3s; }
+        .btn-voltar:hover { color: white; }
+        .btn-validar { display: block; background: #3a7bd5; color: white; text-decoration: none; padding: 15px; border-radius: 8px; font-weight: bold; margin-top: 20px; text-align: center; }
+        .credencial { font-family: monospace; background: #0f172a; padding: 5px 10px; border-radius: 5px; color: #00d2ff; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="index.html" class="btn-voltar"><i class="fas fa-arrow-left"></i> Voltar ao Portfólio</a>
+    
+    <div id="conteudo-certificado">
+        <!-- O JavaScript vai preencher isso aqui -->
+        Carregando certificado...
+    </div>
+</div>
+
+<script>
+    // Banco de dados dos seus certificados
+    const certificados = {
+        'fiap': {
+            titulo: 'Certificado de Qualificação Profissional em Análise de Sistemas e Prototipação Web',
+            imagem: 'image/cert-fiap-as-pw.png', // Coloque o nome real da sua imagem
+            codigo: '8E4FDDE1',
+            link: 'https://www.fiap.com.br/consultadocumento'
+        },
+        'fiap-1': {
+            titulo: 'Certificado de Qualificação Profissional em Desenvolvimento e Designer Web 2.0',
+            imagem: 'image/cert-fiap-d-dw.png',
+            codigo: '7721342C',
+            link: 'https://www.fiap.com.br/consultadocumento'
+        },
+        'python': {
+            titulo: 'Python: crie a sua primeira aplicação',
+            imagem: 'image/cert-python-alura.png',
+            codigo: 'b140f4e8-c3d3-4ccc-b859-016cfcc709b9',
+            link: 'https://cursos.alura.com.br/certificate/cffc89a1-d78d-41ed-ab09-30f7482a628b?lang'
+        },
+        'java': {
+            titulo: 'Java: criando a sua primeira aplicação',
+            imagem: 'image/cert-java.png',
+            codigo: '1de12843-56fb-4796-98d5-609efd3d6081',
+            link: 'https://cursos.alura.com.br/certificate/1de12843-56fb-4796-98d5-609efd3d6081?lang'
+        },
+        'javascript': {
+            titulo: 'JavaScript',
+            imagem: 'image/cert-javascript-cursoemvideo.png',
+            codigo: 'EBD00-6C61-9',
+            link: 'https://www.cursoemvideo.com/validacao-de-certificado/'
+        },
+        'gitegithub': {
+            titulo: 'Git e GitHub: compartilhando e colaborando em projetos',
+            imagem: 'image/cert-gitegithub-alura.png',
+            codigo: 'ee447e48-7951-47fa-b934-46a8ec411ab8',
+            link: 'https://cursos.alura.com.br/certificate/ee447e48-7951-47fa-b934-46a8ec411ab8?lang'
+        },
+        'oratoria': {
+            titulo: 'Oratória: conquiste a atenção do seu público',
+            imagem: 'image/cert-oratoria-alura.png',
+            codigo: '201efb72-3b60-4c41-8843-1e8ecbfcd39c',
+            link: 'https://cursos.alura.com.br/certificate/201efb72-3b60-4c41-8843-1e8ecbfcd39c?lang'
+        },
+        'comunicacao': {
+            titulo: 'Comunicação: como se expressar bem e ser compreendido',
+            imagem: 'image/cert-comunicacao-alura.png',
+            codigo: '401922a8-f710-4644-8558-78c1580d4935',
+            link: 'https://cursos.alura.com.br/certificate/401922a8-f710-4644-8558-78c1580d4935?lang'
+        },
+        'algoritmo': {
+            titulo: 'Algoritmo/Lógica de Programação',
+            imagem: 'image/cert-algoritmo.png',
+            codigo: 'EBD00-6297-5',
+            link: 'https://www.cursoemvideo.com/validacao-de-certificado/'
+        },
+        'html-css-flexbox': {
+            titulo: 'HTML e CSS: Classes, posicionamento e Flexbox',
+            imagem: 'image/cert-html-css-flexbox.png',
+            codigo: '6da7cf00-c4d9-44c2-b9ff-daf09a22530e',
+            link: 'https://cursos.alura.com.br/certificate/6da7cf00-c4d9-44c2-b9ff-daf09a22530e?lang'
+        },
+        'html-css': {
+            titulo: 'HTML e CSS: ambientes de desenvolvimento, estrutura de arquivos e tags',
+            imagem: 'image/cert-html-css-alura.png',
+            codigo: '350f47e0-f5db-431d-83b3-04f8debcd72d',
+            link: 'https://cursos.alura.com.br/certificate/350f47e0-f5db-431d-83b3-04f8debcd72d?lang'
+        },
+        'logica-de-programacao': {
+            titulo: 'Lógica de programação: explore funções e listas',
+            imagem: 'image/cert-logicadeprogramacao-alura.png',
+            codigo: 'b140f4e8-c3d3-4ccc-b859-016cfcc709b9',
+            link: 'https://cursos.alura.com.br/certificate/b140f4e8-c3d3-4ccc-b859-016cfcc709b9?lang'
+        },
+        'logica-de-programacao-javascript': {
+            titulo: 'Lógica de programação: mergulhe em programação com JavaScript',
+            imagem: 'image/cert-logicadeprogramacao-javascript-alura.png',
+            codigo: '3e5e01cc-700e-499f-b07e-373aaaa038ef',
+            link: 'https://cursos.alura.com.br/certificate/3e5e01cc-700e-499f-b07e-373aaaa038ef?lang'
+        },
+        'java-backend': {
+            titulo: 'Carreira Desenvolvimento Back-End Java: Boas-vindas e primeiros passos',
+            imagem: 'image/cert-java-backend.png',
+            codigo: '125d8227-4e39-4223-9c38-4f4cbd733c60',
+            link: 'https://cursos.alura.com.br/user/renisonramos/course/carreira-desenvolvimento-back-end-java-boas-vindas/certificate'
+        }
+        // Adicione os outros aqui seguindo o mesmo padrão...
+    };
+
+    // Lógica para pegar o ID da URL (ex: visualizar.html?id=python)
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = urlParams.get('id');
+    const cert = certificados[id];
+
+    if (cert) {
+        document.getElementById('conteudo-certificado').innerHTML = `
+            <img src="${cert.imagem}" alt="${cert.titulo}">
+            <div class="info">
+                <h2>${cert.titulo}</h2>
+                <p><strong>Código da Credencial:</strong> <span class="credencial">${cert.codigo}</span></p>
+                <a href="${cert.link}" target="_blank" class="btn-validar">VALIDAR NO SITE DA INSTITUIÇÃO</a>
+            </div>
+        `;
+        document.title = cert.titulo + " | Renison Ramos";
+    } else {
+        document.getElementById('conteudo-certificado').innerHTML = "<h1>Certificado não encontrado.</h1>";
+    }
+</script>
+
+</body>
+</html>
